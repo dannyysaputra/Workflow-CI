@@ -1,0 +1,73 @@
+artifact_path: model
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.12.7
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: cloudpickle
+    sklearn_version: 1.10.0
+mlflow_version: 2.19.0
+model_size_bytes: 6108076
+model_uuid: 63b50253658147b090f1728ff11afcdf
+run_id: 9b9acb6d16794896a1fa5777edc17fea
+saved_input_example_info:
+  artifact_path: input_example.json
+  pandas_orient: split
+  serving_input_path: serving_input_example.json
+  type: dataframe
+signature:
+  inputs: '[{"type": "double", "name": "income", "required": true}, {"type": "double",
+    "name": "name_email_similarity", "required": true}, {"type": "double", "name":
+    "prev_address_months_count", "required": true}, {"type": "double", "name": "current_address_months_count",
+    "required": true}, {"type": "double", "name": "customer_age", "required": true},
+    {"type": "double", "name": "days_since_request", "required": true}, {"type": "double",
+    "name": "intended_balcon_amount", "required": true}, {"type": "double", "name":
+    "zip_count_4w", "required": true}, {"type": "double", "name": "velocity_6h", "required":
+    true}, {"type": "double", "name": "velocity_24h", "required": true}, {"type":
+    "double", "name": "velocity_4w", "required": true}, {"type": "double", "name":
+    "bank_branch_count_8w", "required": true}, {"type": "double", "name": "date_of_birth_distinct_emails_4w",
+    "required": true}, {"type": "double", "name": "credit_risk_score", "required":
+    true}, {"type": "long", "name": "email_is_free", "required": true}, {"type": "long",
+    "name": "phone_home_valid", "required": true}, {"type": "long", "name": "phone_mobile_valid",
+    "required": true}, {"type": "double", "name": "bank_months_count", "required":
+    true}, {"type": "long", "name": "has_other_cards", "required": true}, {"type":
+    "double", "name": "proposed_credit_limit", "required": true}, {"type": "long",
+    "name": "foreign_request", "required": true}, {"type": "double", "name": "session_length_in_minutes",
+    "required": true}, {"type": "long", "name": "keep_alive_session", "required":
+    true}, {"type": "double", "name": "device_distinct_emails_8w", "required": true},
+    {"type": "long", "name": "prev_address_months_count_missing", "required": true},
+    {"type": "long", "name": "current_address_months_count_missing", "required": true},
+    {"type": "long", "name": "bank_months_count_missing", "required": true}, {"type":
+    "long", "name": "session_length_in_minutes_missing", "required": true}, {"type":
+    "long", "name": "device_distinct_emails_8w_missing", "required": true}, {"type":
+    "long", "name": "intended_balcon_amount_missing", "required": true}, {"type":
+    "long", "name": "payment_type_AA", "required": true}, {"type": "long", "name":
+    "payment_type_AB", "required": true}, {"type": "long", "name": "payment_type_AC",
+    "required": true}, {"type": "long", "name": "payment_type_AD", "required": true},
+    {"type": "long", "name": "payment_type_AE", "required": true}, {"type": "long",
+    "name": "employment_status_CA", "required": true}, {"type": "long", "name": "employment_status_CB",
+    "required": true}, {"type": "long", "name": "employment_status_CC", "required":
+    true}, {"type": "long", "name": "employment_status_CD", "required": true}, {"type":
+    "long", "name": "employment_status_CE", "required": true}, {"type": "long", "name":
+    "employment_status_CF", "required": true}, {"type": "long", "name": "employment_status_CG",
+    "required": true}, {"type": "long", "name": "housing_status_BA", "required": true},
+    {"type": "long", "name": "housing_status_BB", "required": true}, {"type": "long",
+    "name": "housing_status_BC", "required": true}, {"type": "long", "name": "housing_status_BD",
+    "required": true}, {"type": "long", "name": "housing_status_BE", "required": true},
+    {"type": "long", "name": "housing_status_BF", "required": true}, {"type": "long",
+    "name": "housing_status_BG", "required": true}, {"type": "long", "name": "source_INTERNET",
+    "required": true}, {"type": "long", "name": "source_TELEAPP", "required": true},
+    {"type": "long", "name": "device_os_linux", "required": true}, {"type": "long",
+    "name": "device_os_macintosh", "required": true}, {"type": "long", "name": "device_os_other",
+    "required": true}, {"type": "long", "name": "device_os_windows", "required": true},
+    {"type": "long", "name": "device_os_x11", "required": true}]'
+  outputs: '[{"type": "tensor", "tensor-spec": {"dtype": "int64", "shape": [-1]}}]'
+  params: null
+utc_time_created: '2026-12-15 02:50:59.637379'
