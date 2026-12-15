@@ -13,6 +13,7 @@ matplotlib.use("Agg")  # headless backend for CI
 
 import mlflow
 import pandas as pd
+from mlflow.models import infer_signature
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import average_precision_score, f1_score, recall_score, roc_auc_score
 
@@ -38,7 +39,9 @@ def main():
     X_train, y_train = load_split(args.data_dir, "train")
     X_test, y_test = load_split(args.data_dir, "test")
 
-    mlflow.sklearn.autolog(log_input_examples=True, log_models=True)
+    # Autolog params + training metrics; the model is logged explicitly below so the
+    # served pyfunc returns probabilities (needed for score/drift monitoring)
+    mlflow.sklearn.autolog(log_models=False)
 
     # Inside `mlflow run`, start_run() attaches to the run the project created
     with mlflow.start_run():
@@ -62,6 +65,15 @@ def main():
             "test_f1": f1_score(y_test, pred),
         }
         mlflow.log_metrics(metrics)
+
+        # Serve probabilities [p_legit, p_fraud] instead of hard 0/1 labels
+        mlflow.sklearn.log_model(
+            model,
+            artifact_path="model",
+            pyfunc_predict_fn="predict_proba",
+            signature=infer_signature(X_test, model.predict_proba(X_test)),
+            input_example=X_test.head(5),
+        )
         for k, v in metrics.items():
             print(f"{k}: {v:.4f}")
 
