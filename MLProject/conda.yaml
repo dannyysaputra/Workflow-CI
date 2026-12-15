@@ -1,0 +1,12 @@
+name: baf-fraud-env
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12.7
+  - pip
+  - pip:
+      - mlflow==2.19.0
+      - scikit-learn==1.10.0
+      - pandas==2.3.3
+      - numpy==2.5.5
+      - matplotlib==3.11.2
